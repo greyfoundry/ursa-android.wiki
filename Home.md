@@ -36,3 +36,5 @@ status pages in Kuma itself; URSA is where you keep an eye on them and act quick
 - **Native Android** - Kotlin and Jetpack Compose.
 - **No relay server** - push goes from your Kuma instance straight to your device.
 - **No Firebase** - notifications ride UnifiedPush; you choose the distributor.
+- **Familiar** - it uses Uptime Kuma's own colors and status conventions, with light
+  and dark mode, so you do not have to relearn anything. Only the icons differ.

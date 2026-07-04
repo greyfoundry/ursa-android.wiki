@@ -1,5 +1,14 @@
 # FAQ
 
+**Does URSA have a dark mode?**
+Yes. URSA follows your system light/dark setting automatically.
+
+**Will it feel familiar if I already use Uptime Kuma?**
+That is the goal. URSA uses Uptime Kuma's own colors and status conventions (the same
+green/red/orange/blue for up/down/pending/maintenance, the same rounded status
+badges), so you should not have to relearn anything. Only the icons and imagery
+differ.
+
 **Does URSA need Google Play Services or Firebase?**
 No. Push uses UnifiedPush, so nothing routes through Google. The app is fully FOSS.
 

@@ -45,5 +45,8 @@ distributor (ntfy)  --push-->  core.push (UnifiedPush service)  -->  system noti
   else.
 - **State-driven UI.** Routing is a function of ViewModel state. Reconnects keep the
   list visible with a status banner rather than bouncing to the login screen.
+- **Kuma-matched theme.** The Material 3 theme (`ui/theme`) uses Uptime Kuma's own
+  palette (from its `vars.scss`) for light and dark mode, and a status-pill badge
+  matching Kuma's, so the app feels familiar to existing Kuma users.
 
 For the code map and deeper notes, see the `docs/` folder in the repository.
