@@ -1,7 +1,17 @@
 # FAQ
 
 **Does URSA have a dark mode?**
-Yes. URSA follows your system light/dark setting automatically.
+Yes. URSA follows your system light/dark setting automatically, using Uptime Kuma's own
+palette. Prefer your wallpaper colors? Turn on **Material You** in Settings (Android 12+).
+
+**Can it alert me when a monitor is slow (not just down)?**
+Yes. Turn on **Slow-response alerts** in Settings and set a response-time limit. URSA
+notifies you when a monitor is up but responding slower than that limit, globally or
+per monitor. Uptime Kuma itself has no such trigger.
+
+**Can I get alerts on my watch?**
+Yes. If a Wear OS watch is paired to your phone, URSA's alerts (with Pause/Resume) bridge
+to it automatically. There is also an optional status tile - see [Wear OS](Wear-OS).
 
 **Will it feel familiar if I already use Uptime Kuma?**
 That is the goal. URSA uses Uptime Kuma's own colors and status conventions (the same
@@ -32,8 +42,9 @@ may expand later; see the roadmap.
 Android 8.0 (Oreo) or newer.
 
 **Is it on F-Droid or Google Play?**
-Not yet. An F-Droid release is planned. For now, build from source or install a
-release APK when one is published.
+Not yet, but signed release APKs are available on the
+[Releases](https://github.com/AstorisTheBrave/ursa-android/releases) page. An F-Droid
+listing is planned (URSA is fully FOSS, so it qualifies). It will not be on Google Play.
 
 **Will push drain my battery?**
 Push flows through your distributor (e.g. ntfy), not a constantly running URSA

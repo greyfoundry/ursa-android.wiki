@@ -4,6 +4,7 @@
 - [Installation](Installation)
 - [Getting Started](Getting-Started)
 - [Push Notifications](Push-Notifications)
+- [Wear OS](Wear-OS)
 - [Troubleshooting](Troubleshooting)
 - [FAQ](FAQ)
 

@@ -46,6 +46,14 @@ URL. Prefer HTTPS whenever you can.
 - **Test path**: trigger a real state change (pause/resume or stop a service) rather
   than waiting for an incident.
 
+## Wear OS tile shows "Tap to set up" or "No data"
+
+- **"Tap to set up"** - no status-page URL saved yet. Tap the tile and enter your
+  Uptime Kuma status-page URL (for example `https://kuma.example.com/status/home`).
+- **"No data"** - the URL could not be reached or is not a public status page. Confirm
+  the status page is published in Kuma, the URL is exactly the status-page address, and
+  the watch can reach it through your phone's network. See [Wear OS](Wear-OS).
+
 ## Still stuck?
 
 Open a [Discussion](https://github.com/AstorisTheBrave/ursa-android/discussions) or,
