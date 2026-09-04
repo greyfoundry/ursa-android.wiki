@@ -2,7 +2,8 @@
 
 URSA is a thin, reactive client. A network layer parses Uptime Kuma's wire formats
 into clean domain models, repositories expose those as flows, and Compose renders
-them. Nothing is stored server-side, and the app holds as little as possible.
+them. URSA has no separate backend; explicit management actions update only the
+authenticated Kuma server, and the app holds as little as possible.
 
 ## Data flow
 
@@ -25,7 +26,8 @@ distributor (ntfy)  --push-->  core.push (UnifiedPush service)  -->  system noti
   status pages. All of Kuma's wire quirks are isolated here. See
   [Network and Protocol](Network-and-Protocol).
 - **core.storage** - DataStore Preferences with Tink AES-256-GCM encryption at rest;
-  the master key lives in the Android Keystore. Only the session token is persisted.
+  the master key lives in the Android Keystore. Session tokens and explicitly added
+  access headers are encrypted; passwords and TOTP codes are never persisted.
 - **core.push** - the UnifiedPush receive path and notification rendering, including the
   down-to-up transition tracking that reports how long a monitor was down. See
   [Push Internals](Push-Internals).
@@ -44,13 +46,11 @@ distributor (ntfy)  --push-->  core.push (UnifiedPush service)  -->  system noti
 
 ## The `:wear` module
 
-The Wear OS companion is a separate Gradle module (`:wear`) that shares the app's
-`applicationId`. It is deliberately **free of Google Play Services**: instead of the
-proprietary Wearable Data Layer, the watch tile (`StatusTileService`, built with
-androidx tiles + protolayout) polls a public Kuma status page directly, and Wear OS
-routes that network call through the phone. A small config Activity stores the
-status-page URL on the watch. Notification and action bridging to the watch is handled
-by the Wear OS system with no code. See [Wear OS](Wear-OS).
+The Wear OS companion is a separate Gradle module (`:wear`) sharing the application
+ID. It can poll a public status page directly for dashboard/detail/tile/complications.
+The GitHub phone build can also send a confirmed private session to a same-signed watch
+over the Wear Data Layer; the watch revalidates and encrypts it. The default/F-Droid
+phone build omits Play Services and the pairing control. See [Wear OS](Wear-OS).
 
 ## Principles
 

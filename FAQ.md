@@ -10,8 +10,9 @@ notifies you when a monitor is up but responding slower than that limit, globall
 per monitor. Uptime Kuma itself has no such trigger.
 
 **Can I get alerts on my watch?**
-Yes. If a Wear OS watch is paired to your phone, URSA's alerts (with Pause/Resume) bridge
-to it automatically. There is also an optional status tile - see [Wear OS](Wear-OS).
+Yes. The separate Wear app has a dashboard, detail view, tile, complications, and
+optional confirmed pairing for private monitor actions. Normal phone notifications
+can also mirror through Wear OS. See [Wear OS](Wear-OS).
 
 **Will it feel familiar if I already use Uptime Kuma?**
 That is the goal. URSA uses Uptime Kuma's own colors and status conventions (the same
@@ -22,9 +23,10 @@ differ.
 **Does URSA need Google Play Services or Firebase?**
 No. Push uses UnifiedPush, so nothing routes through Google. The app is fully FOSS.
 
-**Does it work with a reverse proxy or Cloudflare Tunnel?**
+**Does it work with Pangolin, a reverse proxy, or Cloudflare Tunnel?**
 Yes. URSA connects over standard HTTPS and WebSocket, so any transport your instance
-sits behind works the same way, as long as WebSockets are allowed.
+sits behind works as long as WebSockets are allowed. For an access layer, add up to
+eight custom headers to the server connection; sensitive values stay encrypted.
 
 **Can I connect to more than one Uptime Kuma server?**
 Yes. Add multiple servers and switch between them.
@@ -34,17 +36,17 @@ No. After login it keeps only the session token, encrypted on the device with a 
 held in the Android Keystore. See [Security](Security).
 
 **Can I create or edit monitors from the app?**
-Not currently. URSA focuses on watching and quick actions (like pause/resume). You
-configure monitors, notifications, and status pages in the Uptime Kuma web UI. This
-may expand later; see the roadmap.
+Yes, for common monitor settings. URSA also handles notification assignment, groups,
+tags, bulk pause/resume, and all six maintenance strategies. Advanced type-specific
+fields and server administration remain in Kuma, and unknown fields are preserved.
 
 **Which Android version do I need?**
 Android 8.0 (Oreo) or newer.
 
 **Is it on F-Droid or Google Play?**
-Not yet, but signed release APKs are available on the
-[Releases](https://github.com/AstorisTheBrave/ursa-android/releases) page. An F-Droid
-listing is planned (URSA is fully FOSS, so it qualifies). It will not be on Google Play.
+Signed APKs are on the
+[Releases](https://github.com/greyfoundry/ursa-android/releases) page and the phone app
+is on [F-Droid](https://f-droid.org/packages/dev.astoris.ursa/). It is not on Google Play.
 
 **Will push drain my battery?**
 Push flows through your distributor (e.g. ntfy), not a constantly running URSA
@@ -52,8 +54,8 @@ service, so the impact is small. If pushes are unreliable, exclude the distribut
 from battery optimization.
 
 **Which Uptime Kuma versions are supported?**
-URSA is developed and verified against Uptime Kuma 2.4.x.
+URSA is verified against Uptime Kuma 2.4.x and 2.5.0 through 2.5.3.
 
 **Something is wrong or missing.**
-Open a [Discussion](https://github.com/AstorisTheBrave/ursa-android/discussions) or
-an [issue](https://github.com/AstorisTheBrave/ursa-android/issues).
+Open a [Discussion](https://github.com/greyfoundry/ursa-android/discussions) or
+an [issue](https://github.com/greyfoundry/ursa-android/issues).

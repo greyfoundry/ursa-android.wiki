@@ -30,12 +30,15 @@ You want to build URSA, understand how it works, or contribute.
 
 ## What URSA is (and is not)
 
-URSA is a **client**: it watches and reacts. It does not replace the Uptime Kuma
-web UI for configuration. You still create and edit monitors, notifications, and
-status pages in Kuma itself; URSA is where you keep an eye on them and act quickly.
+URSA is a focused **client**, not a second server. It watches and reacts, provides
+safe common monitor and maintenance management, and leaves account, database,
+API-key, Docker-host, remote-browser, and other server administration in Kuma.
 
 - **Native Android** - Kotlin and Jetpack Compose.
 - **No relay server** - push goes from your Kuma instance straight to your device.
 - **No Firebase** - notifications ride UnifiedPush; you choose the distributor.
 - **Familiar** - it uses Uptime Kuma's own colors and status conventions, with light
   and dark mode, so you do not have to relearn anything. Only the icons differ.
+- **Private access** - encrypted per-server custom headers work with Pangolin,
+  Cloudflare Access, and similar reverse-proxy gates.
+- **Free throughout** - no ads, analytics, paywalls, subscription, or premium tier.

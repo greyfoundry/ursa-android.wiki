@@ -17,5 +17,5 @@
 - [Contributing](Contributing)
 
 ---
-- [Repository](https://github.com/AstorisTheBrave/ursa-android)
-- [Roadmap](https://github.com/AstorisTheBrave/ursa-android/blob/main/docs/roadmap.mdx)
+- [Repository](https://github.com/greyfoundry/ursa-android)
+- [Roadmap](https://github.com/greyfoundry/ursa-android/blob/main/docs/roadmap.mdx)

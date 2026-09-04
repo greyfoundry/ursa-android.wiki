@@ -1,49 +1,46 @@
 # Wear OS
 
-URSA has an optional Wear OS companion with two parts. Both are **100% FOSS** - no
-Google Play Services, no Data Layer - so URSA stays F-Droid-clean.
+URSA's optional Wear OS companion is a separate APK with an attention-first
+dashboard, monitor detail, status tile, SHORT_TEXT/LONG_TEXT complications, and
+confirmed pause/resume for eligible private sessions.
 
-## 1. Alerts on your wrist (no install needed)
+## Public mode
 
-If your watch is paired to your phone, Wear OS automatically bridges URSA's
-notifications to it - including the **Pause / Resume** action buttons. So the moment a
-monitor goes down, the alert reaches your wrist and you can pause it from there. This
-is built into Wear OS; you do not need the watch app for it.
+Public mode needs no phone pairing or credentials. Enter a published Kuma status-page
+URL on the watch. The dashboard and detail screen show current state, latency, uptime,
+recent checks, groups, and tags; the tile and complications summarize the same fleet.
 
-## 2. The status tile (optional install)
+1. Install `ursa-wear-<version>.apk` from the GitHub Release on the watch.
+2. Open URSA on the watch and enter a full status-page URL such as
+   `https://kuma.example.com/status/home`.
+3. Save, then add the URSA tile or complication from the normal watch-face editor.
 
-A glanceable tile that shows **"All clear"** or **"N down"** plus an up/total count,
-polled from a public Uptime Kuma **status page**.
+The watch polls only while its surfaces refresh. It is not a continuous background
+monitor and does not replace UnifiedPush alerts from the phone.
 
-### Why a status page?
+## Private paired mode
 
-Staying free of Google services means there is no phone-to-watch data sync (that API
-is proprietary). Instead the watch reads a public status page directly. So this part
-needs a Kuma **status page** to exist. You can create one in the Uptime Kuma web UI
-(Settings > Status Pages) in a minute; it does not need to be linked from anywhere.
+The GitHub phone APK is built with the optional Wear Data Layer sender. In phone
+Settings, choose **Pair Wear OS**, read the disclosure, and confirm. The active server
+URL, session, and up to eight access headers go only to a reachable same-package,
+same-signature watch app. The watch revalidates and encrypts the bounded payload with
+Tink and Android Keystore before using it.
 
-### Install and set up
+Private mode enables the same dashboard/detail surfaces plus confirmed pause/resume.
+Credentials are never typed, logged, or displayed on the watch. Self-signed private
+connections are refused because the phone's session-lifetime certificate trust cannot
+be transferred safely.
 
-1. Install `ursa-wear-<version>.apk` on the watch (see
-   [Installation](Installation#install-the-wear-os-tile-optional)).
-2. On the watch, long-press the watch face, swipe to the end of the tiles, tap **+**,
-   and add **URSA status**.
-3. Tap the tile once. It opens a small setup screen - enter your status-page URL, for
-   example `https://kuma.example.com/status/home`, and tap **Save**.
-4. The tile now shows live counts, refreshing every few minutes.
+The F-Droid phone app intentionally omits Play Services and hides pairing. Public mode
+still works, and Android may mirror ordinary URSA phone notifications to the watch.
 
-> Entering the URL on the watch is a one-time step. It is a little fiddly (voice or the
-> on-watch keyboard), but it is the price of keeping the watch component Google-free.
+## Troubleshooting
 
-### Troubleshooting the tile
-
-- **"Tap to set up"** - no URL saved yet; tap the tile and enter your status-page URL.
-- **"No data"** - the URL could not be reached or is not a public status page. Check
-  that the page is published, the URL is exactly the status-page address, and (for
-  plain-HTTP instances) that the watch can reach it through your phone's network.
-
-## What is not here (yet)
-
-- A watch-face **complication** (a small "N down" on the face) is a planned follow-up.
-- Support for **private** instances on the watch (login on the watch) may come later;
-  for now the tile uses a public status page.
+- **Tap to set up**: no valid public page or private paired session is stored.
+- **No data**: verify the page is published, the full URL is correct, and the watch
+  can reach it. Base paths are supported.
+- **No phone found**: open both apps, confirm the same release signing identity, and
+  verify the phone/watch are genuinely paired. Independent emulator AVDs do not form
+  a real Wear Data Layer pair.
+- **Private action unavailable**: self-signed connections are intentionally view-only;
+  pair a normally trusted HTTPS server or use public mode.

@@ -3,13 +3,17 @@
 Uptime Kuma's real-time API is an internal Socket.IO interface; its public REST
 surface covers status pages. URSA treats the socket API as unstable and isolates all
 of its quirks in one adapter, so the rest of the app only ever sees clean domain
-models. Every shape URSA relies on was captured from a live Kuma 2.4.0 instance.
+models. Current shapes were verified against live Kuma 2.4.x and 2.5.0-2.5.3.
 
 ## Two channels
 
 - **Socket.IO** (authenticated): live monitor list and updates, heartbeats, average
   ping, uptime, certificate info, and pause/resume. One connection per active server.
 - **REST** (unauthenticated): public status pages, fetched with Ktor.
+
+Custom access headers are stored per connection and applied to Socket.IO polling,
+WebSocket upgrades, authenticated requests, and exact-matching saved status-page REST
+calls. Names/values are validated against injection and duplicates before connection.
 
 ## Authentication
 

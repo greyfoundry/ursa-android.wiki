@@ -19,6 +19,10 @@ On the login screen, enter your Uptime Kuma address, for example:
 
 If you leave off `http://` or `https://`, URSA assumes `https://`.
 
+**Behind Pangolin or another access proxy?** Expand **Access headers** and add the
+header names and values required by the proxy. Up to eight are stored encrypted per
+server; values are masked and are not shown again after save.
+
 **Self-signed certificate?** If your instance uses HTTPS with a self-signed
 certificate, tick "Trust self-signed certificate" for that connection. Only do this
 for servers you control. See [Security](Security) for what this means.
@@ -35,9 +39,13 @@ URSA has three tabs along the bottom:
 
 - **Monitors** - the live list. Each card shows a status circle (or the service's
   favicon), name and URL, a status pill, a response-time sparkline, and 24-hour uptime.
-  Use the search and status filter in the top bar when the list gets long.
+  Use search, quick status filters, advanced filters, or saved views when the list
+  gets long. Compact mode in Settings fits more monitors without shrinking targets.
 - **Notifications** - set up push alerts (see [Push Notifications](Push-Notifications)).
 - **Settings** - app lock, slow-response alerts, Material You, and sign out.
+
+The monitor screen's three-dot menu opens monitor management, maintenance, incident,
+certificate, domain, event, 30-day aggregate, and pinned-live views.
 
 ## 4. Watch a monitor in detail
 
@@ -47,6 +55,7 @@ Tap any monitor to open it:
 - A **heartbeat strip** you can view over **6h, 24h, 7d, or 30d** using the chips.
 - **TLS certificate** info for HTTPS monitors.
 - **Pause** / **Resume** to stop or start its checks.
+- Safe common **Edit** and confirmed **Delete** actions in the three-dot menu.
 - If slow-response alerts are on, a per-monitor **response-time limit** field.
 
 ## 5. Slow-response alerts
@@ -60,6 +69,9 @@ per monitor from its detail screen.
 
 Add more than one Uptime Kuma server and switch between them. URSA keeps you signed in
 and reconnects automatically if the connection drops.
+
+On Android 17, the system may ask for local-network access when you explicitly test
+or connect to a direct LAN address. Public hostnames do not trigger that permission.
 
 ## 7. Public status pages
 
