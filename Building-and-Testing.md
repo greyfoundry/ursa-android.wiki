@@ -2,8 +2,8 @@
 
 ## Toolchain
 
-- Kotlin 2.4 with Jetpack Compose (Material 3)
-- Android Gradle Plugin 9.3.2 on Gradle 9.7.1
+- Kotlin 2.4.10 with Jetpack Compose BOM 2026.09.00 (Material 3)
+- Android Gradle Plugin 9.4.1 on Gradle 9.7.1
 - JDK 17 target (Android Studio's bundled JDK 21 works fine for building)
 - `compileSdk`/`targetSdk` 37; phone `minSdk 26`, watch `minSdk 30`
 - Two modules: `:app` (phone) and `:wear` (full Wear OS companion)
@@ -17,16 +17,16 @@
 ```
 export JAVA_HOME="<path-to-jdk>"     # e.g. Android Studio's bundled JBR
 
-./gradlew assembleDebug              # build both modules' debug APKs
-./gradlew :app:testDebugUnitTest     # run unit tests
-./gradlew :app:lintDebug             # run Android Lint (must pass)
-./gradlew :wear:assembleDebug        # build just the Wear OS tile
-./gradlew :wear:testDebugUnitTest :wear:lintDebug
-./gradlew -PursaWearBridge=true :app:assembleDebug # GitHub paired-watch variant
+./gradlew :app:assembleFdroidDebug :app:assembleGithubDebug
+./gradlew :app:testFdroidDebugUnitTest :app:testGithubDebugUnitTest
+./gradlew :app:lintFdroidDebug :app:lintGithubDebug
+./gradlew :wear:assembleFdroidDebug :wear:assembleGithubDebug
+./gradlew :wear:testFdroidDebugUnitTest :wear:testGithubDebugUnitTest
+./gradlew :wear:lintFdroidDebug :wear:lintGithubDebug
 ```
 
-The debug APKs land in `app/build/outputs/apk/debug/` and
-`wear/build/outputs/apk/debug/`.
+The debug APKs land below each module's `build/outputs/apk/<flavor>/debug/`
+directory.
 
 ## Wear OS module
 
@@ -34,8 +34,8 @@ The `:wear` module is a standalone Wear app with dashboard, detail, tile, and
 complications. To try it on a Wear OS emulator or watch:
 
 ```
-./gradlew :wear:assembleDebug
-adb -s <wear-device> install -r wear/build/outputs/apk/debug/wear-debug.apk
+./gradlew :wear:assembleGithubDebug
+adb -s <wear-device> install -r wear/build/outputs/apk/github/debug/wear-github-debug.apk
 
 # add the tile without hunting through the carousel:
 adb -s <wear-device> shell am broadcast \
@@ -73,11 +73,20 @@ The same check runs in CI.
 Every push and pull request runs:
 
 - an ASCII-punctuation check,
-- `assembleDebug`, `testDebugUnitTest`, and `lintDebug`.
+- phone assembly, unit tests, and lint for both distribution flavors,
+- a F-Droid release build and metadata validation.
+
+The release workflow builds the GitHub Wear artifact. Contributors should run the
+Wear commands above whenever a change touches `:wear` or shared network/security
+contracts.
 
 Dependabot keeps Gradle and Actions dependencies current, and workflow static
 analysis (zizmor) and CodeQL run as security checks. Releases are prepared and
 published manually from a reviewed release commit.
+
+Kotlin 2.4.20 is intentionally deferred while the hosted CodeQL extractor rejects
+it. Dependabot ignores only that compiler/plugin version so analysis remains active
+without holding back unrelated dependency updates.
 
 ## Tests
 

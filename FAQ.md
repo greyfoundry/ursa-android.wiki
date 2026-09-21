@@ -21,7 +21,9 @@ badges), so you should not have to relearn anything. Only the icons and imagery
 differ.
 
 **Does URSA need Google Play Services or Firebase?**
-No. Push uses UnifiedPush, so nothing routes through Google. The app is fully FOSS.
+Push uses UnifiedPush and never Firebase. The F-Droid phone and Wear flavors contain
+no Google Play Services. GitHub builds include only the optional Wear Data Layer
+bridge used for confirmed same-signed phone-to-watch pairing.
 
 **Does it work with Pangolin, a reverse proxy, or Cloudflare Tunnel?**
 Yes. URSA connects over standard HTTPS and WebSocket, so any transport your instance
@@ -37,8 +39,9 @@ held in the Android Keystore. See [Security](Security).
 
 **Can I create or edit monitors from the app?**
 Yes, for common monitor settings. URSA also handles notification assignment, groups,
-tags, bulk pause/resume, and all six maintenance strategies. Advanced type-specific
-fields and server administration remain in Kuma, and unknown fields are preserved.
+tags, bulk pause/resume, all six maintenance strategies, and native SFTP setup with
+password or private-key authentication. Other advanced type-specific fields and
+server administration remain in Kuma, and unknown fields are preserved.
 
 **Which Android version do I need?**
 Android 8.0 (Oreo) or newer.
@@ -54,7 +57,7 @@ service, so the impact is small. If pushes are unreliable, exclude the distribut
 from battery optimization.
 
 **Which Uptime Kuma versions are supported?**
-URSA is verified against Uptime Kuma 2.4.x and 2.5.0 through 2.5.3.
+URSA is verified against Uptime Kuma 2.4.x and 2.5.0 through 2.5.5.
 
 **Something is wrong or missing.**
 Open a [Discussion](https://github.com/greyfoundry/ursa-android/discussions) or

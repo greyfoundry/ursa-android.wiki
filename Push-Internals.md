@@ -37,13 +37,20 @@ rendered into a notification, never acted upon. The parser is pure and unit-test
 
 ## Notifications
 
-Notifications use a dedicated channel. On Android 13+ the `POST_NOTIFICATIONS`
-runtime permission is required; the UI requests it, and the service drops the
-notification (with a log warning) rather than crashing if it is missing. A monitor's
-notifications reuse an id so a new status replaces the previous one.
+Notifications use stable critical, standard, silent, recovery, maintenance, and
+update channels. On Android 13+ the `POST_NOTIFICATIONS` runtime permission is
+required; the UI requests it, and the service drops the notification rather than
+crashing if it is missing. Server scope plus monitor ID produces a collision-safe
+stable notification identity.
+
+Rendered delayed/repeating alert content is encrypted at rest. WorkManager receives
+only an opaque alert ID. Recovery cancels pending work; immutable PendingIntents to
+non-exported receivers implement acknowledge and one-hour snooze. Exact duplicate
+transitions are suppressed for two minutes without suppressing real state changes.
 
 ## Registration UI
 
-The Push screen lists installed distributors, lets the user select one, requests the
-notification permission, and shows the endpoint URL with a copy button and the ntfy
-`?up=1` hint.
+The Notifications screen lists distributors, requests permission, validates the
+endpoint, and can create/update/test/remove a dedicated marked Webhook provider on
+the active Kuma server. Only marked providers are managed. Assignment reads are
+bounded and writes are serialized to avoid restarting a fleet simultaneously.

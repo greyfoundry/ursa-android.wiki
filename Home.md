@@ -13,7 +13,7 @@ You want to install URSA and watch your servers from your phone.
 - [Installation](Installation) - get the app onto your device
 - [Getting Started](Getting-Started) - the setup checklist: connect, log in, view
 - [Push Notifications](Push-Notifications) - get alerted the moment a monitor goes down
-- [Wear OS](Wear-OS) - alerts on your wrist and a glanceable status tile
+- [Wear OS](Wear-OS) - dashboard, detail, tile, complications, and paired actions
 - [Troubleshooting](Troubleshooting) - fixes for the common snags
 - [FAQ](FAQ) - quick answers
 

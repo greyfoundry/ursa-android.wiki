@@ -27,11 +27,13 @@ This page is a short summary.
 ## Deliberate trade-offs for self-hosting
 
 - **Self-signed certificates.** Trusting one is opt-in per connection and clearly
-  labelled. Only enable it for servers you control.
+  labelled. URSA pins the first valid leaf certificate for that connection session
+  while retaining hostname verification. Only enable it for servers you control.
 - **Plain HTTP.** Allowed so plain-HTTP self-hosted instances work. Prefer HTTPS.
 
 These are documented, tracked items, not accidents. Optional biometric/device-
 credential lock is implemented; scoping global cleartext further remains tracked.
+Backups and device transfer are disabled for both phone and Wear app data.
 
 ## Reporting a vulnerability
 

@@ -49,8 +49,8 @@ distributor (ntfy)  --push-->  core.push (UnifiedPush service)  -->  system noti
 The Wear OS companion is a separate Gradle module (`:wear`) sharing the application
 ID. It can poll a public status page directly for dashboard/detail/tile/complications.
 The GitHub phone build can also send a confirmed private session to a same-signed watch
-over the Wear Data Layer; the watch revalidates and encrypts it. The default/F-Droid
-phone build omits Play Services and the pairing control. See [Wear OS](Wear-OS).
+over the Wear Data Layer; the watch revalidates and encrypts it. The F-Droid phone
+and Wear flavors omit Play Services and the pairing control. See [Wear OS](Wear-OS).
 
 ## Principles
 

@@ -56,6 +56,7 @@ Tap any monitor to open it:
 - **TLS certificate** info for HTTPS monitors.
 - **Pause** / **Resume** to stop or start its checks.
 - Safe common **Edit** and confirmed **Delete** actions in the three-dot menu.
+  New SFTP monitors support password or private-key authentication natively.
 - If slow-response alerts are on, a per-monitor **response-time limit** field.
 
 ## 5. Slow-response alerts
@@ -71,7 +72,8 @@ Add more than one Uptime Kuma server and switch between them. URSA keeps you sig
 and reconnects automatically if the connection drops.
 
 On Android 17, the system may ask for local-network access when you explicitly test
-or connect to a direct LAN address. Public hostnames do not trigger that permission.
+or connect to a direct LAN address, Tailscale `100.64.0.0/10` peer address, or
+`.ts.net` MagicDNS name. Unrelated public hostnames do not trigger that permission.
 
 ## 7. Public status pages
 

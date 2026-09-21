@@ -28,7 +28,9 @@ and raw configuration editors remain out of scope. If in doubt, ask.
   prepare changelogs and releases manually from reviewed history.
 - **ASCII punctuation** in committed files (use `-`). Enable the shared hook:
   `git config core.hooksPath scripts/hooks`.
-- **Tests and lint** must pass: `./gradlew :app:testDebugUnitTest :app:lintDebug`.
+- **Tests and lint** must pass for both distributions:
+  `./gradlew :app:testFdroidDebugUnitTest :app:testGithubDebugUnitTest` and
+  `./gradlew :app:lintFdroidDebug :app:lintGithubDebug`.
 
 ## Pull requests
 

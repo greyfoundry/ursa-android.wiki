@@ -37,11 +37,12 @@ You need Android Studio (its bundled JDK is fine) and the Android SDK.
 ```
 git clone https://github.com/greyfoundry/ursa-android.git
 cd ursa-android
-./gradlew assembleDebug          # phone app -> app/build/outputs/apk/debug/
-./gradlew :wear:assembleDebug    # watch app -> wear/build/outputs/apk/debug/
+./gradlew :app:assembleFdroidDebug :app:assembleGithubDebug
+./gradlew :wear:assembleFdroidDebug :wear:assembleGithubDebug
 ```
 
-Copy the APK to your device and install it, or install over USB with `adb install`.
+Copy the APK from the module's `build/outputs/apk/<flavor>/debug/` directory to
+your device, or install it over USB with `adb install`.
 For a full development setup, see [Building and Testing](Building-and-Testing).
 
 Next: [Getting Started](Getting-Started).

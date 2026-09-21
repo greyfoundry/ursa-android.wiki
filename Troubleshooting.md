@@ -41,10 +41,13 @@ URL. Prefer HTTPS whenever you can.
 ## Push notifications are not arriving
 
 - **Permission**: make sure notifications are allowed (Android 13 and newer).
-- **ntfy endpoint**: confirm you appended `?up=1` to the endpoint URL in the Kuma
-  Webhook.
-- **Webhook content type**: it must be **application/json** in Uptime Kuma.
-- **Notification attached**: the Webhook must be enabled on the specific monitor.
+- **Managed setup**: confirm URSA shows its marked Kuma Webhook as configured and
+  assigned to the intended monitor (or as a default).
+- **Two tests**: run **Test phone notification** first, then **Test through Kuma**.
+  The first isolates Android settings; the second includes Kuma and the distributor.
+- **Manual setup**: if you intentionally configured Kuma yourself, use
+  `application/json`, attach the Webhook to the monitor, and ensure ntfy's endpoint
+  includes `up=1`.
 - **Battery optimization**: some phones aggressively restrict background apps.
   Exclude your distributor (e.g. ntfy) from battery optimization so it can receive
   pushes reliably.
