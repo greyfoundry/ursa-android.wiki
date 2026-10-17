@@ -14,9 +14,10 @@ in the repository; this page is a quick orientation.
 
 ## Scope
 
-Monitoring, reliability, privacy, and a native Android experience come first. Common
-monitor and maintenance management is implemented; broad Kuma server administration
-and raw configuration editors remain out of scope. If in doubt, ask.
+Monitoring, reliability, privacy, and a native Android experience come first. Every
+monitor type in the verified 2.5.6 catalogue has a native safe boundary or an explicit
+browser fallback. Broad Kuma server administration and raw configuration editors
+remain out of scope. If in doubt, ask.
 
 ## Conventions
 
@@ -31,6 +32,9 @@ and raw configuration editors remain out of scope. If in doubt, ask.
 - **Tests and lint** must pass for both distributions:
   `./gradlew :app:testFdroidDebugUnitTest :app:testGithubDebugUnitTest` and
   `./gradlew :app:lintFdroidDebug :app:lintGithubDebug`.
+- Changes to startup, Home, inventory, search/filter, or detail navigation must also
+  keep the non-shipping `:benchmarks` module compiling and regenerate the Baseline
+  Profile when the critical journey materially changes.
 
 ## Pull requests
 

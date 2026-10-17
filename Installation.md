@@ -10,8 +10,9 @@ store updates. F-Droid builds and signs the phone app independently from tagged 
 ## Install a GitHub release
 
 1. Go to the repository's [Releases](https://github.com/greyfoundry/ursa-android/releases).
-2. Download the `ursa-<version>.apk` asset from the latest release (for example
-   `ursa-v1.1.0.apk`).
+2. Download `ursa-vX.Y.Z.apk` for the signed GitHub phone build, or
+   `ursa-fdroid-vX.Y.Z.apk` for the reproducible phone flavor without the optional
+   Wear Data Layer bridge.
 3. On your phone, open the file and allow installation from your browser or files app
    if prompted. This is normal for apps installed outside a store.
 
@@ -20,13 +21,13 @@ and a build-provenance attestation, so you can verify what you installed.
 
 ## Install the Wear OS companion (optional)
 
-If you have a Wear OS watch, there is a separate `ursa-wear-<version>.apk` on the same
+If you have a Wear OS watch, there is a separate `ursa-wear-vX.Y.Z.apk` on the same
 Releases page. It is sideloaded directly on the watch:
 
 1. On the watch: **Settings > System > About**, tap **Build number** seven times to
    enable developer options, then turn on **ADB debugging** (and Wireless debugging).
 2. From your computer: `adb connect <watch-ip>:<port>` (or connect over USB), then
-   `adb install ursa-wear-<version>.apk`.
+   `adb install ursa-wear-vX.Y.Z.apk`.
 3. See [Wear OS](Wear-OS) for public-page setup, tiles/complications, and optional
    same-signed phone pairing.
 

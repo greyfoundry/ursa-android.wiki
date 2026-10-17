@@ -17,7 +17,7 @@ distributor delivers it to your phone, and URSA shows a notification.
 ## Setup checklist
 
 - [ ] Install a UnifiedPush distributor (ntfy is recommended)
-- [ ] In URSA, open **Notifications**, allow notifications, and select the distributor
+- [ ] In URSA, open **Browse > Notifications**, allow notifications, and select the distributor
 - [ ] Use **Managed setup** to create or update URSA's marked Kuma Webhook
 - [ ] Choose the monitors and whether it should be a default notification
 - [ ] Run the local phone test and the end-to-end Kuma test
@@ -29,7 +29,7 @@ F-Droid or Google Play. You do not need to create an account for basic use.
 
 ## 2. Register in URSA
 
-Open **Notifications** from the app. Allow notifications when asked (Android 13 and
+Open **Browse > Notifications**. Allow notifications when asked (Android 13 and
 newer require this). Your installed distributor appears in the list; select it.
 URSA then shows your **endpoint URL**.
 
@@ -55,8 +55,10 @@ Then run **Test through Kuma** to exercise Kuma, the distributor, and URSA end t
 A random marker distinguishes the requested test from unrelated alerts.
 
 Per-monitor settings can mute alerts or choose down-only, down-and-recovery, or all
-transitions. Severity, bounded delay/repeat, acknowledge/snooze, quiet hours, and
-system-owned channel sounds are configured locally in URSA.
+transitions. Severity, bounded delay/repeat, acknowledge/snooze, quiet hours, local
+dependency suppression, per-group N-of-M thresholds, cautious shared-failure hints,
+and system-owned channel sounds are configured locally in URSA. These device policies
+never change Kuma's monitoring or notification rules.
 
 ## If notifications do not arrive
 

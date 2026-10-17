@@ -13,7 +13,11 @@
 - **Pangolin or access proxy?** Edit the server and add its required names/values
   under **Access headers**. Do not paste tokens into the server URL.
 - **Android 17 LAN prompt?** Allow local-network access when testing or connecting
-  to a direct private address. Public hostnames do not need it.
+  to a direct private address. URSA also recognizes Tailscale's `100.64.0.0/10`
+  peer range and `.ts.net` MagicDNS names. Unrelated public hostnames do not request it.
+- **Tailscale plus self-signed TLS?** Confirm the `.ts.net` name works in the phone
+  browser, grant the Android local-network prompt, then enable **Trust self-signed
+  certificate** only for the saved connection you control.
 
 ## HTTPS with a self-signed certificate
 
@@ -53,6 +57,16 @@ URL. Prefer HTTPS whenever you can.
   pushes reliably.
 - **Test path**: trigger a real state change (pause/resume or stop a service) rather
   than waiting for an incident.
+
+Open **Browse > Notifications** for registration, managed setup, both tests, delivery
+diagnostics, channel settings, quiet hours, dependencies, and group thresholds.
+
+## Screenshots are blank or blocked
+
+Open **Browse > Settings > Screenshot protection**. Choose **Off** for unrestricted
+captures or **Sensitive screens only** to keep secret-bearing screens blocked while
+allowing Home, Monitors, Incidents, Browse, and ordinary detail screens. A fresh or
+unreadable preference fails closed to Always until the saved setting loads.
 
 ## Wear OS shows "Tap to set up" or "No data"
 

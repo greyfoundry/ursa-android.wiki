@@ -2,11 +2,12 @@
 
 ## Toolchain
 
-- Kotlin 2.4.10 with Jetpack Compose BOM 2026.09.00 (Material 3)
-- Android Gradle Plugin 9.4.1 on Gradle 9.7.1
+- Kotlin 2.4.21 with Jetpack Compose BOM 2026.09.00 (Material 3)
+- Android Gradle Plugin 9.4.1 on Gradle 9.8.1
 - JDK 17 target (Android Studio's bundled JDK 21 works fine for building)
 - `compileSdk`/`targetSdk` 37; phone `minSdk 26`, watch `minSdk 30`
-- Two modules: `:app` (phone) and `:wear` (full Wear OS companion)
+- Three modules: `:app` (phone), `:wear` (full Wear OS companion), and the
+  non-shipping `:benchmarks` Android test module
 
 > Note: AGP 9 ships Kotlin support built in. Do not apply the
 > `org.jetbrains.kotlin.android` plugin; the Kotlin version is pinned in the root
@@ -23,6 +24,7 @@ export JAVA_HOME="<path-to-jdk>"     # e.g. Android Studio's bundled JBR
 ./gradlew :wear:assembleFdroidDebug :wear:assembleGithubDebug
 ./gradlew :wear:testFdroidDebugUnitTest :wear:testGithubDebugUnitTest
 ./gradlew :wear:lintFdroidDebug :wear:lintGithubDebug
+./gradlew :benchmarks:compileFdroidBenchmarkKotlin :benchmarks:compileGithubBenchmarkKotlin
 ```
 
 The debug APKs land below each module's `build/outputs/apk/<flavor>/debug/`
@@ -83,13 +85,21 @@ contracts.
 Dependabot keeps Gradle and Actions dependencies current, and workflow static
 analysis (zizmor) and CodeQL run as security checks. Releases are prepared and
 published manually from a reviewed release commit.
-
-Kotlin 2.4.20 is intentionally deferred while the hosted CodeQL extractor rejects
-it. Dependabot ignores only that compiler/plugin version so analysis remains active
-without holding back unrelated dependency updates.
+Kotlin 2.4.21 is verified by the hosted CodeQL extractor, so Dependabot has no Kotlin
+version exception.
 
 ## Tests
 
-Wire-format parsing and pure logic (the slow-response threshold evaluator, downtime
-formatting, snapshot/cert codecs) are covered by JVM unit tests, kept intentionally free
-of Android types so they run without a device. Add or update tests for any logic change.
+Wire formats, storage compatibility, access policy, monitor editors/import/export,
+fleet refresh, alerts, navigation, and presentation policy are covered by JVM tests.
+The benchmark module generates the Baseline Profile and runs startup/frame/memory
+journeys over deterministic 100/500/1,000-monitor fixtures on a connected phone:
+
+```
+export ANDROID_SERIAL="<phone-device>"
+./gradlew :app:generateBaselineProfile
+./gradlew :benchmarks:connectedFdroidBenchmarkReleaseAndroidTest
+```
+
+Run release timing on a controlled device against the exact published release commit;
+emulator numbers are regression evidence, not a promise of physical-device latency.

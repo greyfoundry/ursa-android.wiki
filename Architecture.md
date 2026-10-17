@@ -15,15 +15,16 @@ Uptime Kuma  --Socket.IO-->  core.network (adapter: parse/normalize wire -> doma
                                      v
                              ui.* (Compose, collectAsStateWithLifecycle)
 
-core.storage (DataStore + Tink)  --credentials/JWT-->  core.network (login/loginByToken)
+core.storage (DataStore + Tink)  --credentials/JWT/cache-->  core.network + repositories
 distributor (ntfy)  --push-->  core.push (UnifiedPush service)  -->  system notification
 ```
 
 ## Layers
 
-- **core.network** - one Socket.IO connection per active server (auth, live monitor
-  status, heartbeats, certificates, pause/resume) plus a Ktor REST client for public
-  status pages. All of Kuma's wire quirks are isolated here. See
+- **core.network** - one Socket.IO connection per active server plus bounded temporary
+  sockets for explicit fleet refresh, and a Ktor REST client for public status pages.
+  Authentication, capabilities, full-object guarded monitor writes, maintenance,
+  notification setup, import/export input, and Kuma wire quirks stay here. See
   [Network and Protocol](Network-and-Protocol).
 - **core.storage** - DataStore Preferences with Tink AES-256-GCM encryption at rest;
   the master key lives in the Android Keystore. Session tokens and explicitly added
@@ -37,12 +38,17 @@ distributor (ntfy)  --push-->  core.push (UnifiedPush service)  -->  system noti
   over a response-time threshold). The threshold evaluator is a pure, unit-tested object.
 - **data.model** - the domain types (monitors, heartbeats, certificates, status
   pages).
-- **data.repository** - owns the active network client and exposes StateFlows as the
-  single source of truth.
-- **ui** - one `UrsaViewModel`; a bottom-navigation shell (`MainShell`) with Monitors,
-  Notifications, and Settings tabs, and a top-level `when` in `UrsaApp` that picks the
-  screen from state (no navigation library for the current, small screen set). System
-  back is handled per screen. Service favicons are fetched best-effort by `FaviconCache`.
+- **data.repository** - `MonitorRepository` owns the active socket and mutation
+  boundaries. `FleetRepository` builds the cache-first all-server Home model and limits
+  an explicit refresh to at most two temporary sockets.
+- **ui** - one `UrsaViewModel`; serializable non-secret Navigation 3 route keys;
+  Home, Monitors, Incidents, and Browse in a Material 3 Adaptive bar or rail; and a
+  canonical list-detail navigator for monitor inventory/detail. Released Settings and
+  Notifications route names remain restorable even though those tools now live in
+  Browse. Service favicons are fetched best-effort by `FaviconCache`.
+- **benchmarks** - a non-shipping Android test module seeds deterministic encrypted
+  100/500/1,000-monitor snapshots, generates the Baseline Profile, and measures
+  release-like startup, frame timing, and memory.
 
 ## The `:wear` module
 
@@ -59,8 +65,8 @@ and Wear flavors omit Play Services and the pairing control. See [Wear OS](Wear-
 - **One adapter owns the quirks.** Positional socket events, snake_case vs camelCase
   fields, and double-encoded JSON are all handled in the network layer and nowhere
   else.
-- **State-driven UI.** Routing is a function of ViewModel state. Reconnects keep the
-  list visible with a status banner rather than bouncing to the login screen.
+- **State-driven UI.** Navigation keys carry no secrets. Reconnects keep cached or live
+  content visible with explicit freshness rather than bouncing to the login screen.
 - **Kuma-matched theme.** The Material 3 theme (`ui/theme`) uses Uptime Kuma's own
   palette (from its `vars.scss`) for light and dark mode by default, with an opt-in
   Material You mode. Status colors always stay Kuma-semantic (they come from `StatusUi`,

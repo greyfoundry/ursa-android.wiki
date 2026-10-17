@@ -14,8 +14,10 @@ This page is a short summary.
   password and TOTP are never written to disk.
 - **Transport.** All traffic uses TLS by default (OkHttp for the live connection,
   Ktor for status pages).
-- **Screen contents.** `FLAG_SECURE` is set app-wide, so monitor data and server
-  URLs stay out of screenshots, screen recordings, and the recents preview.
+- **Screen contents.** URSA starts secure, then applies the persisted Screenshot
+  protection mode at runtime: Off, Sensitive screens only, or Always. Sensitive mode
+  protects login, connection credentials/access headers, monitor secret fields, and
+  notification setup while ordinary dashboards remain capturable.
 - **Push surface.** The push service is not exported, and push payloads are treated
   as untrusted input (parsed tolerantly, render-only).
 - **Deep links.** Private routes contain a one-way server scope and local ID, never a
@@ -32,8 +34,8 @@ This page is a short summary.
 - **Plain HTTP.** Allowed so plain-HTTP self-hosted instances work. Prefer HTTPS.
 
 These are documented, tracked items, not accidents. Optional biometric/device-
-credential lock is implemented; scoping global cleartext further remains tracked.
-Backups and device transfer are disabled for both phone and Wear app data.
+credential lock is implemented. Per-connection policy gates cleartext HTTP, and
+backups and device transfer are disabled for both phone and Wear app data.
 
 ## Reporting a vulnerability
 

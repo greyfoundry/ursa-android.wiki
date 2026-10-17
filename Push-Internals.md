@@ -17,8 +17,8 @@ declared in the manifest as **not exported**: the connector ships its own intern
 receiver that forwards events to the service, so there is no exported push surface to
 harden. The service handles four callbacks:
 
-- **new endpoint** - the endpoint URL is stored and surfaced in the UI for the user
-  to paste into a Kuma Webhook.
+- **new endpoint** - the endpoint URL is encrypted and surfaced for managed or advanced
+  manual Kuma Webhook setup.
 - **message** - the payload bytes are parsed and turned into a notification.
 - **registration failed** and **unregistered** - logged and reflected in state.
 
@@ -50,7 +50,13 @@ transitions are suppressed for two minutes without suppressing real state change
 
 ## Registration UI
 
-The Notifications screen lists distributors, requests permission, validates the
+The Browse > Notifications screen lists distributors, requests permission, validates the
 endpoint, and can create/update/test/remove a dedicated marked Webhook provider on
 the active Kuma server. Only marked providers are managed. Assignment reads are
 bounded and writes are serialized to avoid restarting a fleet simultaneously.
+
+Managed payloads bind to an encrypted random server scope and monitor directory.
+That binding enables collision-safe notification IDs, exact-server actions, policy
+explanations, grouping, dependencies, thresholds, and a bounded encrypted lifecycle
+timeline. Unknown or manual payloads stay immediate and provider-neutral rather than
+being guessed into a saved server.

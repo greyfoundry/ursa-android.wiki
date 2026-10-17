@@ -10,7 +10,7 @@ Public mode needs no phone pairing or credentials. Enter a published Kuma status
 URL on the watch. The dashboard and detail screen show current state, latency, uptime,
 recent checks, groups, and tags; the tile and complications summarize the same fleet.
 
-1. Install `ursa-wear-<version>.apk` from the GitHub Release on the watch.
+1. Install `ursa-wear-vX.Y.Z.apk` from the GitHub Release on the watch.
 2. Open URSA on the watch and enter a full status-page URL such as
    `https://kuma.example.com/status/home`.
 3. Save, then add the URSA tile or complication from the normal watch-face editor.
@@ -20,8 +20,8 @@ monitor and does not replace UnifiedPush alerts from the phone.
 
 ## Private paired mode
 
-The GitHub phone APK is built with the optional Wear Data Layer sender. In phone
-Settings, choose **Pair Wear OS**, read the disclosure, and confirm. The active server
+The GitHub phone APK is built with the optional Wear Data Layer sender. In
+**Browse > Settings**, choose **Pair Wear OS**, read the disclosure, and confirm. The active server
 URL, session, and up to eight access headers go only to a reachable same-package,
 same-signature watch app. The watch revalidates and encrypts the bounded payload with
 Tink and Android Keystore before using it.

@@ -3,6 +3,7 @@
 **For users**
 - [Installation](Installation)
 - [Getting Started](Getting-Started)
+- [Features and Workflows](Features-and-Workflows)
 - [Push Notifications](Push-Notifications)
 - [Wear OS](Wear-OS)
 - [Troubleshooting](Troubleshooting)

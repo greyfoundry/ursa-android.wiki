@@ -35,41 +35,50 @@ session, never your password, and it is encrypted on the device.
 
 ## 3. Find your way around
 
-URSA has three tabs along the bottom:
+URSA opens on Home and has four primary destinations:
 
-- **Monitors** - the live list. Each card shows a status circle (or the service's
-  favicon), name and URL, a status pill, a response-time sparkline, and 24-hour uptime.
-  Use search, quick status filters, advanced filters, or saved views when the list
-  gets long. Compact mode in Settings fits more monitors without shrinking targets.
-- **Notifications** - set up push alerts (see [Push Notifications](Push-Notifications)).
-- **Settings** - app lock, slow-response alerts, Material You, and sign out.
+- **Home** - an attention-first summary of every saved server. Expand a server card
+  for connection health, or refresh all saved servers with at most two temporary
+  connections at a time.
+- **Monitors** - the active server's live inventory. Search, filter, sort, save a
+  view, change row density, or use the three-dot menu for monitor management.
+- **Incidents** - switch between Kuma transition history and Android device-alert
+  groups. Reliability summaries, encrypted notes, and redacted sharing stay explicit
+  about which source they use.
+- **Browse** - maintenance, public status pages, notifications, certificates,
+  domains, event and aggregate views, exports, presets, imports, saved servers, and
+  Settings. Browse search uses safe local metadata and excludes secrets and full URLs.
 
-The monitor screen's three-dot menu opens monitor management, maintenance, incident,
-certificate, domain, event, 30-day aggregate, and pinned-live views.
+On wider windows URSA uses a navigation rail and can keep the monitor inventory beside
+the selected detail. It is the same information architecture, not a separate tablet UI.
 
 ## 4. Watch a monitor in detail
 
 Tap any monitor to open it:
 
 - A **status pill**, current ping, and uptime.
-- A **heartbeat strip** you can view over **6h, 24h, 7d, or 30d** using the chips.
+- An **Overview, History, and Configuration** workspace.
+- Quick history windows over **6h, 24h, 7d, or 30d**, plus an exact custom range
+  within the retained 30-day window.
 - **TLS certificate** info for HTTPS monitors.
 - **Pause** / **Resume** to stop or start its checks.
-- Safe common **Edit** and confirmed **Delete** actions in the three-dot menu.
-  New SFTP monitors support password or private-key authentication natively.
+- Safe **Edit**, clone/copy/preset, and confirmed **Delete** actions. Every verified
+  2.5.6 monitor type has a declared native boundary or an explicit Kuma fallback.
 - If slow-response alerts are on, a per-monitor **response-time limit** field.
 
 ## 5. Slow-response alerts
 
-In **Settings**, turn on **Slow-response alerts** and set a response-time limit (in
+In **Browse > Settings**, turn on **Slow-response alerts** and set a response-time limit (in
 milliseconds). URSA then notifies you when a monitor is up but responding slower than
 that limit - something Uptime Kuma itself cannot alert on. You can override the limit
 per monitor from its detail screen.
 
 ## 6. Multiple servers
 
-Add more than one Uptime Kuma server and switch between them. URSA keeps you signed in
-and reconnects automatically if the connection drops.
+Add more than one Uptime Kuma server from **Browse > Servers**. Home shows all saved
+servers from live, refreshed, or encrypted cached data. Selecting a server scopes
+Monitors, Incidents, and management actions to it. URSA reconnects automatically if
+the active connection drops.
 
 On Android 17, the system may ask for local-network access when you explicitly test
 or connect to a direct LAN address, Tailscale `100.64.0.0/10` peer address, or
@@ -81,8 +90,9 @@ You can also view a public Uptime Kuma status page by its URL, without logging i
 
 ## Signing out
 
-Open the **Settings** tab and tap **Sign out** to end the session and remove the
+Open **Browse > Settings** and tap **Sign out** to end the session and remove the
 stored credentials for the active server.
 
-Next: [Push Notifications](Push-Notifications), [Wear OS](Wear-OS), or
+Next: [Features and Workflows](Features-and-Workflows),
+[Push Notifications](Push-Notifications), [Wear OS](Wear-OS), or
 [Troubleshooting](Troubleshooting).

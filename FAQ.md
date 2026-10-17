@@ -5,7 +5,7 @@ Yes. URSA follows your system light/dark setting automatically, using Uptime Kum
 palette. Prefer your wallpaper colors? Turn on **Material You** in Settings (Android 12+).
 
 **Can it alert me when a monitor is slow (not just down)?**
-Yes. Turn on **Slow-response alerts** in Settings and set a response-time limit. URSA
+Yes. Open **Browse > Settings**, turn on **Slow-response alerts**, and set a response-time limit. URSA
 notifies you when a monitor is up but responding slower than that limit, globally or
 per monitor. Uptime Kuma itself has no such trigger.
 
@@ -38,10 +38,18 @@ No. After login it keeps only the session token, encrypted on the device with a 
 held in the Android Keystore. See [Security](Security).
 
 **Can I create or edit monitors from the app?**
-Yes, for common monitor settings. URSA also handles notification assignment, groups,
-tags, bulk pause/resume, all six maintenance strategies, and native SFTP setup with
-password or private-key authentication. Other advanced type-specific fields and
-server administration remain in Kuma, and unknown fields are preserved.
+Yes. Every monitor type in the verified Uptime Kuma 2.5.6 catalogue has a safe native
+creation/editing boundary or an explicit Kuma browser fallback. URSA also handles
+notification assignment, groups, tags, previewed bulk edits, cloning, encrypted
+credential-free presets, cross-server sanitized copies, validated CSV/TXT import,
+all six maintenance strategies, and native SFTP password/private-key setup. Unknown
+fields are preserved, while account and server administration remain in Kuma.
+
+**Can I take screenshots?**
+Yes, if your selected policy allows it. In **Browse > Settings > Screenshot protection**,
+choose Off, Sensitive screens only, or Always. Sensitive mode protects credentials,
+tokens, custom headers, and notification setup while ordinary dashboards remain
+capturable for support and bug reports.
 
 **Which Android version do I need?**
 Android 8.0 (Oreo) or newer.
@@ -57,7 +65,9 @@ service, so the impact is small. If pushes are unreliable, exclude the distribut
 from battery optimization.
 
 **Which Uptime Kuma versions are supported?**
-URSA is verified against Uptime Kuma 2.4.x and 2.5.0 through 2.5.5.
+URSA is verified against Uptime Kuma 2.4.0 through 2.5.6. Newer releases may still
+work, but URSA keeps version-gated writes conservative until their wire contract is
+checked.
 
 **Something is wrong or missing.**
 Open a [Discussion](https://github.com/greyfoundry/ursa-android/discussions) or
