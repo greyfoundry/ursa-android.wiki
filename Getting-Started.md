@@ -1,5 +1,10 @@
 # Getting Started
 
+If you upgrade a Kuma server from v2 to the verified v3 beta.4, sign in again once.
+Kuma changed its authentication system; a v2 JWT cannot become a v3 cookie session.
+Your saved connection settings and access headers remain available. Keep beta
+servers isolated from production and follow Kuma's database backup/migration guide.
+
 A short checklist to go from a fresh install to watching your monitors.
 
 ## Quick checklist
