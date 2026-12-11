@@ -119,6 +119,10 @@ The phone app includes configurable home-screen widgets, a fleet Quick Settings 
 app shortcuts, scoped deep links, biometric/device-credential lock, local certificate
 and slow-response reminders, a manual update check, and an optional always-on glance
 display. Widgets are encrypted, exact-size, and show bounded cached data.
+Adding or reconfiguring a widget opens the existing private-server/public-page picker
+on Android 12+ too. Select up to twelve monitors, then resize it; nine selected rows
+fit in a sufficiently tall widget. With app lock enabled, setup asks for an unlock
+before showing monitor names and closes when backgrounded.
 
 The separate Wear APK supports a public status-page mode on its own. GitHub phone builds
 can additionally pair an encrypted private session with a same-signed watch for confirmed

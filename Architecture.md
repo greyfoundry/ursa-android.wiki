@@ -15,7 +15,7 @@ Uptime Kuma  --Socket.IO-->  core.network (adapter: parse/normalize wire -> doma
                                      v
                              ui.* (Compose, collectAsStateWithLifecycle)
 
-core.storage (DataStore + Tink)  --credentials/JWT/cache-->  core.network + repositories
+core.storage (DataStore + Tink)  --encrypted sessions/cache-->  core.network + repositories
 distributor (ntfy)  --push-->  core.push (UnifiedPush service)  -->  system notification
 ```
 
@@ -51,6 +51,10 @@ distributor (ntfy)  --push-->  core.push (UnifiedPush service)  -->  system noti
   release-like startup, frame timing, and memory.
 
 ## The `:wear` module
+
+`shared/src/main/kotlin` contains the small cookie-session adapter compiled into
+both apps. This keeps origin validation and session serialization identical without
+adding a separate Gradle module or networking subsystem.
 
 The Wear OS companion is a separate Gradle module (`:wear`) sharing the application
 ID. It can poll a public status page directly for dashboard/detail/tile/complications.

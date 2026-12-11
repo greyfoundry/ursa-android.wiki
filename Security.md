@@ -12,6 +12,13 @@ This page is a short summary.
   headers are stored encrypted
   with AES-256-GCM (Tink) under a master key held in the Android Keystore. Your
   password and TOTP are never written to disk.
+- **Session isolation.** V2 uses JWTs; the verified v3 preview uses cookies scoped
+  to the exact configured scheme, host and port. Authentication redirects are
+  disabled, and 2FA challenge cookies stay in memory. Phone and Wear use the same
+  validator; private v3 pairing requires an updated watch.
+- **App lock.** Widget setup requires the existing biometric/device-credential
+  proof before loading private names. Cancelling leaves the widget unchanged;
+  reopening after backgrounding requires a new unlock.
 - **Transport.** All traffic uses TLS by default (OkHttp for the live connection,
   Ktor for status pages).
 - **Screen contents.** URSA starts secure, then applies the persisted Screenshot
