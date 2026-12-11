@@ -63,7 +63,7 @@ Tap any monitor to open it:
 - **TLS certificate** info for HTTPS monitors.
 - **Pause** / **Resume** to stop or start its checks.
 - Safe **Edit**, clone/copy/preset, and confirmed **Delete** actions. Every verified
-  2.5.6 monitor type has a declared native boundary or an explicit Kuma fallback.
+  2.5.13 monitor type has a declared native boundary or an explicit Kuma fallback.
 - If slow-response alerts are on, a per-monitor **response-time limit** field.
 
 ## 5. Slow-response alerts

@@ -38,7 +38,7 @@ No. After login it keeps only the session token, encrypted on the device with a 
 held in the Android Keystore. See [Security](Security).
 
 **Can I create or edit monitors from the app?**
-Yes. Every monitor type in the verified Uptime Kuma 2.5.6 catalogue has a safe native
+Yes. Every monitor type in the verified Uptime Kuma 2.5.13 catalogue has a safe native
 creation/editing boundary or an explicit Kuma browser fallback. URSA also handles
 notification assignment, groups, tags, previewed bulk edits, cloning, encrypted
 credential-free presets, cross-server sanitized copies, validated CSV/TXT import,
@@ -65,9 +65,10 @@ service, so the impact is small. If pushes are unreliable, exclude the distribut
 from battery optimization.
 
 **Which Uptime Kuma versions are supported?**
-URSA is verified against Uptime Kuma 2.4.0 through 2.5.6. Newer releases may still
-work, but URSA keeps version-gated writes conservative until their wire contract is
-checked.
+URSA is verified against stable Kuma 2.4.0 through 2.5.13 and the exact
+3.0.0-beta.4 preview. V3 password/TOTP login restores encrypted cookie sessions;
+v2 JWT sessions continue to work. Other releases retain conservative write gates
+until their wire contracts are checked. Kuma previews are for testing, not production upgrades.
 
 **Something is wrong or missing.**
 Open a [Discussion](https://github.com/greyfoundry/ursa-android/discussions) or

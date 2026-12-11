@@ -4,7 +4,7 @@ Uptime Kuma's real-time API is an internal Socket.IO interface; its public REST
 surface covers status pages. URSA treats the socket API as unstable and isolates all
 of its quirks in one adapter, so the rest of the app only ever sees clean domain
 models. Current shapes were verified against digest-pinned live Kuma 2.4.0 through
-2.5.6 instances.
+2.5.13 instances, plus the explicitly tested 3.0.0-beta.4 preview.
 
 ## Two channels
 
@@ -19,17 +19,28 @@ WebSocket upgrades, authenticated requests, and exact-matching saved status-page
 calls. Names/values are validated against injection and duplicates before connection.
 Existing monitor edits always patch a newly fetched full object, so unknown fields
 from newer Kuma releases stay intact. A registry declares the native boundary for
-every verified 2.5.6 monitor type; unsupported, unknown, or drifted fields block a
+every verified 2.5.13 monitor type; unsupported, unknown, or drifted fields block a
 native write and retain the Kuma browser escape. Saved secrets never leave the
 network adapter as readable UI state.
 
 ## Authentication
 
-Login is over Socket.IO (`login` with username/password and, if enabled, a TOTP
-code). The server returns a token, which URSA reuses on later connections
-(`loginByToken`). Only the token is stored, encrypted; the password is never
-persisted. On reconnect, the client silently re-authenticates with the stored token,
-so a dropped socket heals itself.
+For Kuma v2, login uses Socket.IO with username/password and an optional TOTP code.
+The returned JWT is encrypted on the device and reused on reconnect.
+
+For the verified v3 beta.4 preview, password/TOTP login uses Kuma's HTTP auth
+endpoints. URSA then reconnects its live socket with the session cookie. Only that
+session is encrypted in the existing connection store; passwords, codes and 2FA
+challenges are never saved. Cookies stay scoped to the configured server's origin.
+For example, restarting URSA restores a valid session without asking for your
+password again. An expired or revoked session requires signing in again.
+
+Beta.4 was checked with fresh and upgraded SQLite and MariaDB databases, including
+MariaDB with required TLS. Other previews and future v3 releases remain unverified.
+Keep production Kuma on a stable release and back up its data before an upgrade.
+
+At login, v3 sends initial monitor statuses in a batch after the monitor list. URSA
+waits for this batch before refreshing fleet summaries, avoiding false Pending rows.
 
 ## Wire quirks the adapter handles
 

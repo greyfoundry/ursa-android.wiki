@@ -28,7 +28,7 @@ through UnifiedPush without Firebase, a hosted relay, or a paid tier.
   certificates, domains, event and aggregate views, exports, presets, imports,
   servers, and settings.
 
-URSA supports all monitor types in the verified Uptime Kuma 2.5.6 catalogue through
+URSA supports all monitor types in the verified Uptime Kuma 2.5.13 catalogue through
 either a safe native editor or an explicit Kuma browser fallback. It is a focused
 client, not a second server: account, database, API-key, Docker-host,
 remote-browser, and other server administration stay in Kuma.
@@ -45,7 +45,7 @@ remote-browser, and other server administration stay in Kuma.
 
 - [Architecture](Architecture) - data flow, ownership, and module boundaries
 - [Building and Testing](Building-and-Testing) - current toolchain and exact commands
-- [Network and Protocol](Network-and-Protocol) - verified Kuma 2.4.0 through 2.5.6 contract
+- [Network and Protocol](Network-and-Protocol) - verified Kuma 2.4.0 through 2.5.13 and exact v3 beta.4 preview
 - [Push Internals](Push-Internals) - the UnifiedPush receive and policy path
 - [Security](Security) - the user-facing security model
 - [Contributing](Contributing) - scope, conventions, and pull requests

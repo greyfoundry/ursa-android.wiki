@@ -3,7 +3,7 @@
 ## Toolchain
 
 - Kotlin 2.4.21 with Jetpack Compose BOM 2026.09.00 (Material 3)
-- Android Gradle Plugin 9.4.1 on Gradle 9.8.1
+- Android Gradle Plugin 9.5.1 on Gradle 9.9.3
 - JDK 17 target (Android Studio's bundled JDK 21 works fine for building)
 - `compileSdk`/`targetSdk` 37; phone `minSdk 26`, watch `minSdk 30`
 - Three modules: `:app` (phone), `:wear` (full Wear OS companion), and the
@@ -92,7 +92,9 @@ version exception.
 
 Wire formats, storage compatibility, access policy, monitor editors/import/export,
 fleet refresh, alerts, navigation, and presentation policy are covered by JVM tests.
-The benchmark module generates the Baseline Profile and runs startup/frame/memory
+Run performance measurements and profile generation only after an explicit
+maintainer request. These are not automatic release gates. The benchmark module
+generates the Baseline Profile and runs startup/frame/memory
 journeys over deterministic 100/500/1,000-monitor fixtures on a connected phone:
 
 ```

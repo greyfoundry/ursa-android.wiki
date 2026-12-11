@@ -63,7 +63,7 @@ credentials, access-header values, full URLs, or incident and maintenance bodies
 
 ## Monitor management
 
-URSA can create or safely edit every verified 2.5.6 monitor type within its declared
+URSA can create or safely edit every verified 2.5.13 monitor type within its declared
 native boundary. Saved secrets are presence-only: leave a secret field blank to keep
 the server value, or enter a replacement. Unknown fields are protected by fetching a
 fresh full object before save and rejecting unrelated drift.
@@ -78,6 +78,19 @@ Useful workflows include:
 - Export a deterministic credential-free active-server inventory.
 
 None of these actions silently creates a monitor from a preset or transfers a secret.
+
+SNMPv3 on Kuma 2.5.13 offers a username-only check (`noAuthNoPriv`). For example,
+choose SNMPv3, enter the device's configured username and an OID, then save. Kuma
+does not yet support SNMPv3 authentication/privacy passwords, so URSA does not offer
+those fields. Older records without the corrected username field retain the browser editor.
+
+TCP Port checks on Kuma 2.5.8 and newer are plain TCP. Upstream removed TLS and
+STARTTLS from that monitor type; URSA shows those controls only on older supported servers.
+
+Widgets can select up to twelve monitors from a private server or a saved public
+status page. Resize one taller to reveal more rows; a sufficiently tall widget shows
+all nine monitors from the reported capacity case. Small widgets retain a bounded
+list. After updating, remove and recreate a widget when testing launcher behavior.
 
 ## Notifications
 
