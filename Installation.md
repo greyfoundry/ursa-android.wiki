@@ -5,7 +5,8 @@ URSA runs on Android 8.0 (Oreo) and newer.
 ## Install from F-Droid (recommended)
 
 Install [URSA on F-Droid](https://f-droid.org/packages/dev.astoris.ursa/) for normal
-store updates. F-Droid builds and signs the phone app independently from tagged source.
+store updates. F-Droid rebuilds tagged source to verify the reproducible FOSS APK,
+then distributes it with the original developer's signature.
 
 ## Install a GitHub release
 
