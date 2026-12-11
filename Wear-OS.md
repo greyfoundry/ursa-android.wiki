@@ -27,6 +27,9 @@ same-signature watch app. The watch revalidates and encrypts the bounded payload
 Tink and Android Keystore before using it.
 
 Private mode enables the same dashboard/detail surfaces plus confirmed pause/resume.
+Kuma v2 uses its saved JWT. The verified v3 beta.4 uses its encrypted cookie session;
+update both phone and watch to 1.3.5 before pairing v3. The phone checks the watch's
+cookie-support capability and never sends a v3 session to a legacy receiver.
 Credentials are never typed, logged, or displayed on the watch. Self-signed private
 connections are refused because the phone's session-lifetime certificate trust cannot
 be transferred safely.
